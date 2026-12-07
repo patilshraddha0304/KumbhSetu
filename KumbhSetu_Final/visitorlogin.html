@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6B171C">
+  <title>KumbhSetu 2027 | Visitor Login</title>
+  <style>
+/* KumbhSetu 2027 — Visitor Login page */
+:root {
+  --maroon: #6B171C;
+  --maroon-dark: #4D1015;
+  --gold: #E5A33D;
+  --cream: #FFF5E9;
+  --brown: #351A17;
+  --border: #d9c5b5;
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--brown);
+  font-family: var(--serif);
+  background: var(--cream);
+}
+a { color: inherit; text-decoration: none; }
+
+.site-header {
+  position: relative;
+  z-index: 5;
+  background: #fff5e9;
+  border-bottom: 1px solid rgba(107, 23, 28, .55);
+}
+.navbar {
+  min-height: 96px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 12px clamp(22px, 5.5vw, 88px);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding-right: clamp(18px, 3vw, 42px);
+  border-right: 1px solid #c7a99a;
+}
+.brand-mark { width: 112px; height: 62px; display: block; }
+.brand-mark svg, .card-logo svg { width: 100%; height: 100%; display: block; }
+.brand-name {
+  color: var(--maroon);
+  font-size: clamp(22px, 2.3vw, 34px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.brand-name strong { color: var(--gold); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.1vw, 34px);
+  flex: 1;
+}
+.nav-links a {
+  white-space: nowrap;
+  font-size: 17px;
+  transition: color .2s ease;
+}
+.nav-links a:hover, .nav-links a:focus-visible { color: #a64a27; }
+.home-symbol { font-size: 22px; margin-right: 5px; }
+.chevron {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 0 3px 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.nav-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 130px;
+  padding: 14px 23px;
+  color: var(--cream);
+  background: var(--maroon);
+  border-radius: 15px;
+  font-size: 18px;
+  transition: background .2s ease, transform .2s ease;
+}
+.nav-login:hover { background: var(--maroon-dark); transform: translateY(-1px); }
+.nav-toggle, .nav-toggle-label { display: none; }
+
+/* Main background image is supplied by the project owner in assets/ghat-sunset.jpg */
+.hero {
+  min-height: calc(100vh - 96px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(ellipse at 18% 22%, rgba(229,163,61,.34), transparent 36%), linear-gradient(125deg, #4d1015 0%, #78352a 48%, #b46b35 100%);
+  isolation: isolate;
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(43, 18, 17, .30), rgba(48, 19, 16, .22)),
+              rgba(42, 20, 18, .12);
+}
+.hero-content {
+  width: min(1440px, 100%);
+  flex: 1;
+  margin: 0 auto;
+  padding: clamp(42px, 5.2vw, 82px) clamp(24px, 7vw, 110px) 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(390px, 520px);
+  align-items: center;
+  gap: clamp(38px, 6vw, 96px);
+}
+.welcome {
+  text-align: center;
+  color: #fffaf2;
+  text-shadow: 0 2px 8px rgba(39, 14, 12, .25);
+}
+.om-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(380px, 80%);
+  margin: 0 auto 22px;
+}
+.gold-line {
+  height: 1px;
+  flex: 1;
+  background: var(--gold);
+  position: relative;
+}
+.gold-line:first-child::after, .gold-line:last-child::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.gold-line:first-child::after { right: 0; }
+.gold-line:last-child::before { left: 0; }
+.om { color: var(--gold); font-size: 42px; line-height: 1; }
+.welcome h1 {
+  margin: 0 0 12px;
+  font-size: clamp(42px, 4.1vw, 68px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+}
+.welcome h1 span { color: var(--gold); }
+.welcome-subtitle {
+  margin: 0 0 4px;
+  font-size: clamp(21px, 2vw, 29px);
+  font-style: italic;
+}
+.welcome-event {
+  margin: 0;
+  font-size: clamp(21px, 2vw, 29px);
+  line-height: 1.3;
+  font-style: italic;
+}
+.login-card {
+  width: 100%;
+  padding: 24px clamp(24px, 3vw, 40px) 30px;
+  background: rgba(255, 245, 233, .97);
+  border: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 28px;
+  box-shadow: 0 12px 35px rgba(39, 15, 12, .22);
+  text-align: center;
+}
+.card-logo { width: 142px; height: 78px; margin: 0 auto 5px; }
+.login-card h2 {
+  margin: 0 0 8px;
+  color: var(--maroon);
+  font-size: clamp(29px, 2.3vw, 36px);
+}
+.card-description {
+  margin: 0 0 26px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.login-form { display: flex; flex-direction: column; gap: 15px; }
+.input-wrap {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: rgba(255, 250, 244, .62);
+  box-shadow: inset 0 1px 2px rgba(80, 35, 25, .04);
+  overflow: hidden;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.input-wrap:focus-within {
+  border-color: #a65a3d;
+  box-shadow: 0 0 0 3px rgba(165, 90, 61, .12);
+}
+.field-icon {
+  width: 60px;
+  min-width: 60px;
+  display: grid;
+  place-items: center;
+  color: var(--brown);
+  font-size: 25px;
+  border-right: 1px solid #d9c5b5;
+}
+.input-wrap input {
+  width: 100%;
+  min-width: 0;
+  padding: 16px 14px;
+  border: 0;
+  outline: 0;
+  color: var(--brown);
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 17px;
+}
+.input-wrap input::placeholder { color: #7c6b61; opacity: 1; }
+.password-mark { padding: 0 17px; font-size: 20px; color: var(--brown); }
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 3px 0 7px;
+  font-size: 16px;
+}
+.remember { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; }
+.remember input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--maroon);
+}
+.form-options a { color: #8e2027; }
+.form-options a:hover { text-decoration: underline; }
+.submit-button, .back-button {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  border-radius: 28px;
+  font-family: var(--serif);
+  font-size: 20px;
+  cursor: pointer;
+}
+.submit-button {
+  width: 100%;
+  border: 1px solid var(--maroon);
+  color: var(--cream);
+  background: var(--maroon);
+  transition: background .2s ease, box-shadow .2s ease;
+}
+.submit-button:hover { background: var(--maroon-dark); box-shadow: 0 4px 12px rgba(77, 16, 21, .18); }
+.submit-button span { font-size: 25px; }
+.or-divider { display: flex; align-items: center; gap: 12px; margin: -3px 0 0; font-size: 15px; }
+.or-divider span { flex: 1; height: 1px; background: #d9c5b5; }
+.or-divider b { font-weight: 400; }
+.back-button {
+  border: 1px solid #a77c6c;
+  color: var(--maroon);
+  background: transparent;
+  transition: background .2s ease;
+}
+.back-button:hover { background: #f5e6d8; }
+.back-button span { font-size: 25px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.site-footer {
+  min-height: 86px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 20px clamp(24px, 7vw, 110px);
+  color: var(--cream);
+  background: var(--maroon-dark);
+  border-top: 1px solid rgba(229, 163, 61, .65);
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  top: -20px;
+  height: 25px;
+  border-top: 2px solid rgba(255, 245, 233, .8);
+  border-radius: 50% 50% 0 0 / 80% 80% 0 0;
+  pointer-events: none;
+}
+.footer-temple { font-size: 48px; opacity: .22; margin-right: 4px; }
+.footer-location { display: flex; align-items: center; gap: 13px; font-size: 17px; white-space: nowrap; }
+.pin { color: var(--cream); font-size: 24px; position: relative; }
+.footer-motto {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin-left: auto;
+  font-size: 19px;
+  font-style: italic;
+  white-space: nowrap;
+  color: #f0d8c6;
+}
+.footer-motto i { font-style: normal; color: var(--gold); }
+.footer-rule { width: clamp(40px, 13vw, 190px); height: 1px; background: rgba(255, 245, 233, .5); }
+
+/* Tablet and mobile layout */
+@media (max-width: 1120px) {
+  .navbar { flex-wrap: wrap; gap: 16px; }
+  .brand { border-right: 0; padding-right: 0; }
+  .nav-links { order: 3; flex-basis: 100%; gap: 22px; }
+  .nav-login { margin-left: auto; }
+  .hero-content { grid-template-columns: minmax(0, 1fr) minmax(340px, 460px); gap: 32px; }
+}
+@media (max-width: 780px) {
+  .navbar { min-height: 76px; padding: 10px 20px; }
+  .brand-mark { width: 78px; height: 48px; }
+  .brand-name { font-size: 24px; }
+  .nav-login { min-width: auto; padding: 11px 16px; font-size: 16px; }
+  .nav-toggle-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    order: 2;
+  }
+  .nav-toggle-label span { height: 2px; width: 25px; background: var(--maroon); }
+  .nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+  .nav-links {
+    display: none;
+    order: 4;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: 10px 0 6px;
+    gap: 0;
+  }
+  .nav-links a { padding: 11px 5px; border-top: 1px solid #ead8ca; }
+  .nav-toggle:checked ~ .nav-links { display: flex; }
+  .nav-toggle:focus-visible + .nav-toggle-label { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .hero { min-height: auto; }
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding: 48px 20px 54px;
+  }
+  .welcome h1 { font-size: clamp(38px, 9vw, 56px); }
+  .welcome-event { font-size: clamp(19px, 5vw, 25px); }
+  .login-card { max-width: 520px; margin: 0 auto; border-radius: 23px; }
+  .site-footer { flex-wrap: wrap; gap: 12px 20px; padding: 22px 24px; }
+  .footer-temple { display: none; }
+  .footer-motto { margin-left: 0; font-size: 17px; gap: 9px; }
+  .footer-rule { display: none; }
+}
+@media (max-width: 420px) {
+  .brand { gap: 6px; }
+  .brand-mark { width: 58px; height: 40px; }
+  .brand-name { font-size: 20px; }
+  .nav-login { padding: 10px 12px; }
+  .login-card { padding: 22px 17px 24px; }
+  .card-description { font-size: 15px; margin-bottom: 20px; }
+  .input-wrap input { font-size: 15px; padding-left: 10px; }
+  .field-icon { width: 47px; min-width: 47px; }
+  .form-options { font-size: 14px; }
+  .submit-button, .back-button { font-size: 18px; }
+  .footer-location { font-size: 15px; }
+  .footer-motto { font-size: 15px; }
+}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="KumbhSetu 2027 home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 110 62" role="img">
+            <path d="M7 48 Q25 34 40 43 Q56 53 75 42 Q88 34 103 44 Q84 47 72 53 Q50 62 31 53 Q18 47 7 48Z" fill="#6B171C"/>
+            <path d="M17 42 Q35 25 50 39 Q65 48 83 35 Q94 29 103 37 Q82 37 70 45 Q52 54 35 45 Q25 40 17 42Z" fill="#9D3B25"/>
+            <path d="M43 35 L43 20 L50 20 L50 14 L56 14 L56 7 L62 14 L62 20 L69 20 L69 35 L76 40 L36 40Z" fill="#6B171C"/>
+            <path d="M60 8 L60 0 L72 4 L60 7Z" fill="#6B171C"/>
+            <path d="M24 39 L29 27 L34 39Z" fill="#E5A33D"/>
+            <path d="M31 42 L37 30 L43 42Z" fill="#E5A33D"/>
+          </svg>
+        </span>
+        <span class="brand-name">KumbhSetu <strong>2027</strong></span>
+      </a>
+
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Open navigation menu">
+      <label class="nav-toggle-label" for="nav-toggle"><span></span><span></span><span></span></label>
+
+      <div class="nav-links">
+        <a href="index.html"><span class="home-symbol" aria-hidden="true">⌂</span> Home</a>
+        <a href="#about">About Kumbh</a>
+        <a href="#explore">Explore Nashik</a>
+        <a href="#services">Services <span class="chevron" aria-hidden="true"></span></a>
+        <a href="#updates">Updates</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-login" href="#login"><span aria-hidden="true">♟</span> Login</a>
+    </nav>
+  </header>
+
+  <main class="hero" id="about">
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <section class="welcome" aria-label="Welcome to KumbhSetu">
+        <div class="om-decoration" aria-hidden="true">
+          <span class="gold-line"></span><span class="om">ॐ</span><span class="gold-line"></span>
+        </div>
+        <h1>KumbhSetu <span>2027</span></h1>
+        <p class="welcome-subtitle">Your Digital Guide to</p>
+        <p class="welcome-event">Nashik-Trimbakeshwar Simhastha<br class="desktop-break"> Kumbh Mela</p>
+      </section>
+
+      <section class="login-card" id="login" aria-labelledby="login-title">
+        <div class="card-logo" aria-hidden="true">
+          <svg viewBox="0 0 150 76">
+            <path d="M8 61 Q32 42 53 53 Q77 67 103 51 Q124 39 142 52 Q119 57 102 64 Q76 75 51 64 Q28 55 8 61Z" fill="#6B171C"/>
+            <path d="M22 52 Q43 34 60 47 Q81 58 105 43 Q123 34 139 44 Q116 46 101 54 Q79 63 59 54 Q38 46 22 52Z" fill="#8F3027"/>
+            <path d="M59 42 V26 H66 V18 H73 V9 H80 V18 H87 V26 H94 V42 L104 48 H49Z" fill="#6B171C"/>
+            <path d="M77 10 V0 L91 4 L77 9Z" fill="#6B171C"/>
+            <path d="M38 48 L45 34 L52 48Z" fill="#6B171C"/>
+          </svg>
+        </div>
+        <h2 id="login-title">Visitor Login</h2>
+        <p class="card-description">Access your account to get personalized services</p>
+
+        <form class="login-form" action="#" method="post">
+          <div class="input-wrap">
+            <span class="field-icon user-icon" aria-hidden="true">♟</span>
+            <label class="visually-hidden" for="identity">Email Address or Mobile Number</label>
+            <input id="identity" name="identity" type="text" placeholder="Email Address or Mobile Number" autocomplete="username" required>
+          </div>
+          <div class="input-wrap">
+            <span class="field-icon lock-icon" aria-hidden="true">♙</span>
+            <label class="visually-hidden" for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+            <button class="password-mark" type="button" id="togglePassword" aria-label="Show password" aria-pressed="false" style="border:0;background:transparent;cursor:pointer;font:inherit;">◉</button>
+          </div>
+          <div class="form-options">
+            <label class="remember"><input type="checkbox" name="remember"> <span>Remember Me</span></label>
+            <a href="#forgot-password">Forgot Password?</a>
+          </div>
+          <button class="submit-button" type="submit"><span aria-hidden="true">⇥</span> Login</button>
+          <p id="loginMessage" role="status" aria-live="polite" style="margin:0;color:#6B171C;font-size:14px;"></p>
+          <div class="or-divider"><span></span><b>OR</b><span></span></div>
+          <a class="back-button" href="#"><span aria-hidden="true">⌂</span> Back to Website</a>
+        </form>
+      </section>
+    </div>
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-temple" aria-hidden="true">♜</div>
+      <div class="footer-location"><span class="pin" aria-hidden="true">●</span> Nashik, Maharashtra</div>
+      <div class="footer-motto"><span class="footer-rule"></span> Faith <i>•</i> Devotion <i>•</i> Togetherness</div>
+    </footer>
+  </main>
+  <script>
+    // Front-end demonstration only: connect this form to your authentication
+    // backend/API before using real visitor accounts.
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+    const loginForm = document.querySelector(".login-form");
+    const loginMessage = document.getElementById("loginMessage");
+
+    togglePassword.addEventListener("click", () => {
+      const show = passwordInput.type === "password";
+      passwordInput.type = show ? "text" : "password";
+      togglePassword.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      togglePassword.setAttribute("aria-pressed", String(show));
+      togglePassword.textContent = show ? "◎" : "◉";
+    });
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      loginMessage.textContent =
+        "Login interface is ready. Connect your authentication API to verify visitor credentials.";
+    });
+  </script>
+</body>
+</html>
